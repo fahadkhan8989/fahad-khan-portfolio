@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f2f5fb;
+  --foreground: #162033;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+.dark {
+  --background: #05070d;
+  --foreground: #eef2ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  cursor: none;
+  background-image: radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.12), transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(6, 182, 212, 0.1), transparent 35%);
+}
+
+.dark body {
+  background-image: none;
+}
+
+.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.12), transparent 42%), /* reduced from 0.22 */
+    radial-gradient(circle at 78% 22%, rgba(14, 165, 233, 0.10), transparent 45%), /* reduced from 0.16 */
+    radial-gradient(circle at 50% 78%, rgba(168, 85, 247, 0.08), transparent 40%), /* reduced from 0.12 */
+    linear-gradient(160deg, #05070d 0%, #060a12 45%, #04060b 100%);
+}
+
+.dark body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.12;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  mix-blend-mode: soft-light;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  cursor: none;
+}
+
+@media (pointer: coarse) {
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    cursor: auto;
+  }
+}
